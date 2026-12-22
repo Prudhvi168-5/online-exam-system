@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMRIT Online Examination System</title>
+    <style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f6fa;
+    color: #243247;
+}
+
+.site-header {
+    background-color: white;
+    padding: 18px 4%;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+}
+
+.brand {
+    display: inline-block;
+    width: 70%;
+    vertical-align: middle;
+}
+
+.brand h1 { color: #12365b; }
+.brand h3 { color: #47708e; }
+.brand p { color: #68788a; }
+
+nav {
+    background-color: #123b63;
+    padding: 13px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    padding: 8px 13px;
+    margin: 2px;
+}
+
+nav a:hover, nav a.active { background-color: #28618e; }
+
+a { color: #17649a; }
+
+main {
+    width: 90%;
+    margin: 30px auto;
+}
+
+.panel {
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+h2 { color: #173e63; }
+h3 { color: #234d70; }
+
+.hero { text-align: center; }
+.hero img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+.quick-grid { text-align: center; }
+.quick-card {
+    display: inline-block;
+    vertical-align: top;
+    width: 21%;
+    min-height: 170px;
+    padding: 10px;
+    margin: 5px;
+    background-color: #edf4fa;
+    border: 1px solid #dce7f0;
+}
+.quick-card:nth-child(2) { background-color: #edf7f1; }
+.quick-card:nth-child(3) { background-color: #fff7e8; }
+.quick-card:nth-child(4) { background-color: #f4effa; }
+
+.button, input[type=submit], input[type=reset] {
+    display: inline-block;
+    background-color: #17649a;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 11px 18px;
+    margin: 5px;
+    cursor: pointer;
+}
+input[type=reset] { background-color: #68788a; }
+
+.about-section {
+    background-color: white;
+    border: 1px solid #d5e0ea;
+    border-left: 5px solid #17649a;
+    padding: 25px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.about-section h2 {
+    color: #123b63;
+    margin-bottom: 10px;
+}
+
+.about-line {
+    width: 80px;
+    border: 2px solid #17649a;
+    margin: 10px auto 20px;
+}
+
+.about-section p {
+    color: #526579;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.about-feature {
+    display: inline-block;
+    width: 25%;
+    background-color: #edf4fa;
+    padding: 12px;
+    margin: 8px;
+    border: 1px solid #dce7f0;
+    vertical-align: top;
+}
+
+.about-feature h3 {
+    color: #17649a;
+    margin-bottom: 5px;
+}
+
+.about-feature p {
+    font-size: 14px;
+    margin: 5px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+.form-table td {
+    padding: 11px 9px;
+    border-bottom: 1px solid #e8edf2;
+}
+.form-table td:first-child {
+    width: 35%;
+    font-weight: bold;
+    color: #344c63;
+}
+
+input[type=text], input[type=password], input[type=email], input[type=tel], select {
+    width: 90%;
+    max-width: 390px;
+    padding: 10px;
+    border: 1px solid #cbd6e1;
+}
+.form-actions { text-align: center; padding-top: 18px; }
+
+.info-table th, .info-table td {
+    padding: 11px 14px;
+    border: 1px solid #d9e2eb;
+    text-align: left;
+}
+.info-table th { 
+    background-color: #e8f1f8;
+}
+.info-table tr:nth-child(even) { 
+    background-color: #f8fafc; 
+}
+.result-table { 
+    width: 65%; margin: 15px auto; 
+}
+.result-table td:first-child {
+     width: 55%; font-weight: bold; 
+    }
+.pass { color: #168047; font-weight: bold; }
+
+.question {
+    padding: 5px 5px 15px;
+    border-bottom: 1px solid #e4eaf0;
+    margin-bottom: 15px;
+}
+.question label { display: block; padding: 4px 0; }
+.question input { margin-right: 8px; }
+
+.site-footer {
+    background-color: #123b63;
+    color: white;
+    text-align: center;
+    padding: 22px 12px;
+}
+.site-footer h3 { color: white; }
+.site-footer hr { width: 75%; }
+
+@media (max-width: 700px) {
+    .logo { width: 65px; height: 65px; }
+    .brand { width: 65%; }
+    .brand h1 { font-size: 18px; }
+    .quick-card { width: 42%; }
+    .form-panel { width: 95%; }
+    .result-table { width: 100%; }
+    main { width: 94%; }
+}
+
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <img class="logo" src="left-logo.png" alt="GMRIT logo">
+    <div class="brand">
+        <h1>GMRIT ONLINE EXAMINATION SYSTEM</h1>
+        <h3>Student Examination Portal</h3>
+        <p>Welcome to the Online Examination Portal</p>
+    </div>
+    <img class="logo" src="right-logo.png" alt="Institute logo">
+</header>
+<nav>
+<a href="home.html">Home</a>
+<a href="studentlogin.html">Student Login</a>
+<a href="register.html">Registration</a>
+<a href="test.html">Online Test</a>
+<a href="results.html">Results</a>
+<a href="adminlogin.html">Admin Login</a>
+</nav>
+<main>
+
+<section class="panel hero">
+    <img src="exam3.png" alt="Students attending an online examination">
+    <h2>WELCOME TO GMRIT ONLINE EXAMINATION PORTAL</h2>
+    <p>A simple and convenient platform for students to participate in online examinations.</p>
+</section>
+<section class="about-section">
+
+    <h2>About Our Examination Portal</h2>
+
+    <hr class="about-line">
+
+    <p>
+        Welcome to the GMRIT Online Examination System.
+        This portal provides students with a simple and convenient
+        platform to register, log in, attend online examinations
+        and check their results.
+    </p>
+
+    <p>
+        Students can easily access all examination-related services
+        through this portal. Please read the examination instructions
+        carefully before starting your test.
+    </p>
+
+    <div class="about-feature">
+        <h3>Easy Registration</h3>
+        <p>Register and access your student account.</p>
+    </div>
+
+    <div class="about-feature">
+        <h3>Online Examination</h3>
+        <p>Attend examinations through the online portal.</p>
+    </div>
+
+    <div class="about-feature">
+        <h3>Quick Results</h3>
+        <p>View your examination results easily.</p>
+    </div>
+
+</section>
+<section>
+    <h2 style="text-align:center">QUICK ACCESS</h2>
+    <div class="quick-grid">
+        <div class="quick-card"><h3>Student Login</h3><p>Access your student account.</p><a class="button" href="studentlogin.html">Login Here</a></div>
+        <div class="quick-card"><h3>Registration</h3><p>Create your student account.</p><a class="button" href="register.html">Register Here</a></div>
+        <div class="quick-card"><h3>Online Test</h3><p>Attend your examination online.</p><a class="button" href="test.html">Start Test</a></div>
+        <div class="quick-card"><h3>Results</h3><p>Check your examination results.</p><a class="button" href="results.html">View Results</a></div>
+    </div>
+</section>
+<section class="panel">
+    <h2 style="text-align:center">IMPORTANT ANNOUNCEMENTS</h2>
+    <hr>
+    <p style="text-align:center">Welcome to GMRIT Online Examination Portal. Students are requested to check examination instructions before attending the test.</p>
+    <ul>
+        <li>Students must register before attending examinations.</li>
+        <li>Use your correct roll number while logging in.</li>
+        <li>Read all examination instructions carefully.</li>
+        <li>Check your results after completing the examination.</li>
+    </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+    <h3>GMRIT Online Examination System</h3>
+    <p>GMR Institute of Technology, Rajam</p>
+    <p>Student Examination Portal - 2026</p>
+    <hr>
+    <p>All Rights Reserved.</p>
+</footer>
+</body>
+</html>
